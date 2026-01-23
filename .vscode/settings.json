@@ -14,7 +14,8 @@
         "npx tsc": true,
         "npx vitest": true,
         "npx playwright": true,
-        "Test-Path": true
+        "Test-Path": true,
+        "Out-File": true
     }
 }
 
