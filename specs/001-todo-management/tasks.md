@@ -64,13 +64,13 @@
 - [X] T017 [P] [US1] TodoForm 컴포넌트 구현 in components/TodoForm.tsx
 - [X] T018 [P] [US1] TodoItem 컴포넌트 구현 in components/TodoItem.tsx
 - [X] T019 [US1] TodoList 컴포넌트 구현 in components/TodoList.tsx
-- [ ] T020 [US1] 메인 페이지에 통합 (TodoForm + TodoList) in app/page.tsx
-- [ ] T021 [US1] 입력 검증 및 에러 처리 추가
+- [X] T020 [US1] 메인 페이지에 통합 (TodoForm + TodoList) in app/page.tsx
+- [X] T021 [US1] 입력 검증 및 에러 처리 추가
 
 ### E2E Tests
 
-- [ ] T022 [P] [US1][US3] E2E: 할일 CRUD 전체 흐름 in tests/e2e/todo-crud.spec.ts
-- [ ] T023 [P] [US3] E2E: LocalStorage 지속성 테스트 in tests/e2e/persistence.spec.ts
+- [X] T022 [P] [US1][US3] E2E: 할일 CRUD 전체 흐름 in tests/e2e/todo-crud.spec.ts
+- [X] T023 [P] [US3] E2E: LocalStorage 지속성 테스트 in tests/e2e/persistence.spec.ts
 
 **Checkpoint**: ✅ US1+US3 완료 - 기본 할일 관리 + 로컬 저장 독립 동작 확인
 

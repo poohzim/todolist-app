@@ -96,7 +96,7 @@ export function TodoItem({ todo, onToggle, onDelete, className = '' }: TodoItemP
         <button
           onClick={handleDelete}
           aria-label={`${todo.title} 삭제`}
-          className="flex-shrink-0 px-3 py-1 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 dark:focus:ring-red-400"
+          className="shrink-0 px-3 py-1 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 dark:focus:ring-red-400"
         >
           삭제
         </button>

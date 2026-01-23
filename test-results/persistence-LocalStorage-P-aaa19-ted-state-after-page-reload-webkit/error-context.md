@@ -1,0 +1,41 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - banner [ref=e4]:
+      - heading "TodoList App" [level=1] [ref=e5]
+      - paragraph [ref=e6]: 할일 관리 애플리케이션
+    - generic [ref=e7]:
+      - heading "새 할일 추가" [level=2] [ref=e8]
+      - generic [ref=e9]:
+        - generic [ref=e10]:
+          - generic [ref=e11]: 제목 *
+          - textbox "제목 *" [ref=e12]:
+            - /placeholder: 할일을 입력하세요
+          - alert [ref=e13]: 제목을 입력해주세요
+        - generic [ref=e14]:
+          - generic [ref=e15]: 설명 (선택)
+          - textbox "설명 (선택)" [ref=e16]:
+            - /placeholder: 상세 설명을 입력하세요 (선택사항)
+        - button "할일 추가" [ref=e17]
+    - generic [ref=e18]:
+      - generic [ref=e19]:
+        - paragraph [ref=e20]: 전체
+        - paragraph [ref=e21]: "0"
+      - generic [ref=e22]:
+        - paragraph [ref=e23]: 진행중
+        - paragraph [ref=e24]: "0"
+      - generic [ref=e25]:
+        - paragraph [ref=e26]: 완료
+        - paragraph [ref=e27]: "0"
+    - generic [ref=e28]:
+      - heading "할일 목록" [level=2] [ref=e29]
+      - generic [ref=e30]:
+        - img [ref=e32]
+        - paragraph [ref=e34]: 할일이 없습니다
+        - paragraph [ref=e35]: 새로운 할일을 추가해보세요
+  - button "Open Next.js Dev Tools" [ref=e41] [cursor=pointer]:
+    - img [ref=e42]
+  - alert [ref=e47]
+```

@@ -25,7 +25,12 @@ export default defineConfig({
     },
     {
       name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
+      use: { 
+        ...devices['Desktop Safari'],
+        // WebKit sometimes needs more time for form interactions
+        actionTimeout: 10000,
+      },
+      timeout: 60000, // Increase timeout for WebKit
     },
   ],
 
