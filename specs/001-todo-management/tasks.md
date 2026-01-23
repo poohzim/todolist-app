@@ -155,12 +155,12 @@
 
 - [X] T042 [P] 접근성 검증 (ARIA 라벨, 키보드 탐색)
 - [X] T043 [P] 성능 최적화 (React.memo, useMemo 적용)
-- [ ] T044 [P] 에러 처리 강화 (LocalStorage 실패 시나리오)
+- [X] T044 [P] 에러 처리 강화 (LocalStorage 실패 시나리오)
 - [X] T045 코드 리팩토링, 중복 제거, 컴포넌트 100줄 제한 검증 (Constitution III)
-- [ ] T046 [P] JSDoc 주석 추가
+- [X] T046 [P] JSDoc 주석 추가
 - [ ] T047 Lighthouse 점수 측정 (목표: 90+)
 - [X] T048 테스트 커버리지 측정 (목표: 80%+) - 89.3% 달성
-- [ ] T049 [P] quickstart.md 검증 (개발자 온보딩 테스트)
+- [X] T049 [P] quickstart.md 검증 (개발자 온보딩 테스트)
 - [X] T050 README.md 업데이트 (기능 설명, 설치 방법)
 
 ---
