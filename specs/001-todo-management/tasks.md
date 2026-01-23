@@ -53,14 +53,14 @@
 
 ### Tests (TDD - 먼저 작성, 실패 확인)
 
-- [ ] T012 [P] [US1] useTodos 훅 테스트 (addTodo, toggleTodo, deleteTodo) in tests/unit/useTodos.test.ts
-- [ ] T013 [P] [US1] TodoForm 컴포넌트 테스트 in tests/unit/components/TodoForm.test.tsx
-- [ ] T014 [P] [US1] TodoItem 컴포넌트 테스트 in tests/unit/components/TodoItem.test.tsx
-- [ ] T015 [P] [US1] TodoList 컴포넌트 테스트 in tests/unit/components/TodoList.test.tsx
+- [X] T012 [P] [US1] useTodos 훅 테스트 (addTodo, toggleTodo, deleteTodo) in tests/unit/useTodos.test.ts
+- [X] T013 [P] [US1] TodoForm 컴포넌트 테스트 in tests/unit/components/TodoForm.test.tsx
+- [X] T014 [P] [US1] TodoItem 컴포넌트 테스트 in tests/unit/components/TodoItem.test.tsx
+- [X] T015 [P] [US1] TodoList 컴포넌트 테스트 in tests/unit/components/TodoList.test.tsx
 
 ### Implementation
 
-- [ ] T016 [US1] useTodos 훅 구현 (CRUD + localStorage 연동) in hooks/useTodos.ts
+- [X] T016 [US1] useTodos 훅 구현 (CRUD + localStorage 연동) in hooks/useTodos.ts
 - [ ] T017 [P] [US1] TodoForm 컴포넌트 구현 in components/TodoForm.tsx
 - [ ] T018 [P] [US1] TodoItem 컴포넌트 구현 in components/TodoItem.tsx
 - [ ] T019 [US1] TodoList 컴포넌트 구현 in components/TodoList.tsx

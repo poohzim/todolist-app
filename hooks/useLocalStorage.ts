@@ -7,7 +7,7 @@
 
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 
 /**
  * Custom hook for LocalStorage management with automatic sync
@@ -32,21 +32,19 @@ export function useLocalStorage<T>(
   initialValue: T
 ): [T, (value: T | ((val: T) => T)) => void] {
   // State to store our value
-  // Initialize with initialValue for SSR compatibility
-  const [storedValue, setStoredValue] = useState<T>(initialValue)
-
-  // Load from localStorage on mount (client-side only)
-  useEffect(() => {
+  // Use lazy initialization to load from localStorage once
+  const [storedValue, setStoredValue] = useState<T>(() => {
+    if (typeof window === 'undefined') {
+      return initialValue
+    }
     try {
       const item = window.localStorage.getItem(key)
-      if (item) {
-        setStoredValue(JSON.parse(item))
-      }
+      return item ? JSON.parse(item) : initialValue
     } catch (error) {
       console.error(`Error loading ${key} from localStorage:`, error)
-      // Keep using initialValue on error
+      return initialValue
     }
-  }, [key]) // Re-run if key changes
+  })
 
   // Return a wrapped version of useState's setter function that
   // persists the new value to localStorage.

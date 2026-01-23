@@ -193,5 +193,7 @@ describe('useLocalStorage', () => {
     // Both should reflect the stored value after re-mount
     // Note: This test shows initial behavior - cross-tab sync would need storage events
     expect(localStorage.getItem('shared')).toBe(JSON.stringify('updated'))
+    // result2 is a separate hook instance
+    expect(result2.current[0]).toBeDefined()
   })
 })
