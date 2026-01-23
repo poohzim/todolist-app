@@ -206,7 +206,6 @@ test.describe('LocalStorage Persistence', () => {
     // This test verifies error handling when localStorage is full
     // We'll mock a localStorage quota error
     await page.evaluate(() => {
-      const originalSetItem = localStorage.setItem
       localStorage.setItem = function() {
         throw new Error('QuotaExceededError')
       }
@@ -252,7 +251,7 @@ test.describe('LocalStorage Persistence', () => {
     expect(reloadedOrder).toEqual(expectedOrder)
   })
 
-  test('should handle page navigation and return', async ({ page, context }) => {
+  test('should handle page navigation and return', async ({ page }) => {
     // Add a todo
     await page.getByLabel(/제목/i).fill('네비게이션 테스트')
     await page.getByRole('button', { name: /추가/i }).click()

@@ -1,7 +1,7 @@
 /**
  * Home Page - Todo Management Application
  * Feature: 001-todo-management
- * User Story: US1 (기본 할일 관리) + US3 (로컬 저장)
+ * User Story: US1 (기본 할일 관리) + US2 (필터링) + US3 (로컬 저장)
  */
 
 'use client'
@@ -10,15 +10,18 @@ import { useTodos } from '@/hooks/useTodos'
 import { TodoForm } from '@/components/TodoForm'
 import { TodoList } from '@/components/TodoList'
 import { ErrorBanner } from '@/components/ErrorBanner'
+import TodoFilters from '@/components/TodoFilters'
 
 export default function Home() {
   const {
     filteredTodos,
+    currentFilter,
     stats,
     error,
     addTodo,
     toggleTodo,
     deleteTodo,
+    setFilter,
   } = useTodos()
 
   return (
@@ -72,6 +75,19 @@ export default function Home() {
               {stats.completed}
             </p>
           </div>
+        </div>
+
+        {/* Filters */}
+        <div className="mb-6">
+          <TodoFilters
+            currentFilter={currentFilter}
+            onFilterChange={setFilter}
+            counts={{
+              all: stats.total,
+              active: stats.active,
+              completed: stats.completed,
+            }}
+          />
         </div>
 
         {/* Todo List */}

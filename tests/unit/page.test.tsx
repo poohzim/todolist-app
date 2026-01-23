@@ -52,8 +52,8 @@ describe('Home Page', () => {
 
   it('renders stats cards', () => {
     render(<Home />)
-    expect(screen.getByText(/전체/i)).toBeInTheDocument()
-    expect(screen.getByText(/진행중/i)).toBeInTheDocument()
-    expect(screen.getByText(/완료/i)).toBeInTheDocument()
+    expect(screen.getByTestId('stats-total')).toBeInTheDocument()
+    expect(screen.getByTestId('stats-active')).toBeInTheDocument()
+    expect(screen.getByTestId('stats-completed')).toBeInTheDocument()
   })
 })

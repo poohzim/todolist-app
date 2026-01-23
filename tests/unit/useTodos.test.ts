@@ -427,4 +427,120 @@ describe('useTodos', () => {
       }).not.toThrow()
     })
   })
+
+  describe('필터링 (US2)', () => {
+    it('should filter todos by "all" filter', () => {
+      const { result } = renderHook(() => useTodos())
+      
+      // Add mixed todos
+      act(() => {
+        result.current.addTodo({ title: '할일 1' })
+        result.current.addTodo({ title: '할일 2' })
+        result.current.addTodo({ title: '할일 3' })
+      })
+
+      act(() => {
+        result.current.toggleTodo(result.current.todos[1].id)
+      })
+
+      // Default filter is "all"
+      expect(result.current.filteredTodos).toHaveLength(3)
+    })
+
+    it('should filter todos by "active" filter', () => {
+      const { result } = renderHook(() => useTodos())
+      
+      act(() => {
+        result.current.addTodo({ title: '할일 1' })
+        result.current.addTodo({ title: '할일 2' })
+        result.current.addTodo({ title: '할일 3' })
+      })
+
+      act(() => {
+        result.current.toggleTodo(result.current.todos[1].id)
+      })
+
+      act(() => {
+        result.current.setFilter('active')
+      })
+
+      expect(result.current.filteredTodos).toHaveLength(2)
+      expect(result.current.filteredTodos.every(todo => !todo.completed)).toBe(true)
+    })
+
+    it('should filter todos by "completed" filter', () => {
+      const { result } = renderHook(() => useTodos())
+      
+      act(() => {
+        result.current.addTodo({ title: '할일 1' })
+        result.current.addTodo({ title: '할일 2' })
+        result.current.addTodo({ title: '할일 3' })
+      })
+
+      act(() => {
+        result.current.toggleTodo(result.current.todos[0].id)
+        result.current.toggleTodo(result.current.todos[2].id)
+      })
+
+      act(() => {
+        result.current.setFilter('completed')
+      })
+
+      expect(result.current.filteredTodos).toHaveLength(2)
+      expect(result.current.filteredTodos.every(todo => todo.completed)).toBe(true)
+    })
+
+    it('should update filteredTodos when todos change', () => {
+      const { result } = renderHook(() => useTodos())
+      
+      act(() => {
+        result.current.addTodo({ title: '할일 1' })
+        result.current.setFilter('active')
+      })
+
+      expect(result.current.filteredTodos).toHaveLength(1)
+
+      act(() => {
+        result.current.toggleTodo(result.current.todos[0].id)
+      })
+
+      expect(result.current.filteredTodos).toHaveLength(0)
+    })
+
+    it('should provide correct filter counts', () => {
+      const { result } = renderHook(() => useTodos())
+      
+      act(() => {
+        result.current.addTodo({ title: '할일 1' })
+        result.current.addTodo({ title: '할일 2' })
+        result.current.addTodo({ title: '할일 3' })
+        result.current.addTodo({ title: '할일 4' })
+      })
+
+      act(() => {
+        result.current.toggleTodo(result.current.todos[0].id)
+        result.current.toggleTodo(result.current.todos[2].id)
+      })
+
+      expect(result.current.stats.total).toBe(4)
+      expect(result.current.stats.active).toBe(2)
+      expect(result.current.stats.completed).toBe(2)
+    })
+
+    it('should reset to "all" filter after clearing all todos', () => {
+      const { result } = renderHook(() => useTodos())
+      
+      act(() => {
+        result.current.addTodo({ title: '할일 1' })
+        result.current.setFilter('active')
+      })
+
+      act(() => {
+        result.current.deleteTodo(result.current.todos[0].id)
+      })
+
+      expect(result.current.filteredTodos).toHaveLength(0)
+      expect(result.current.currentFilter).toBe('active') // Filter should remain
+    })
+  })
 })

@@ -84,18 +84,18 @@
 
 ### Tests (TDD - 먼저 작성, 실패 확인)
 
-- [ ] T024 [P] [US2] TodoFilters 컴포넌트 테스트 in tests/unit/components/TodoFilters.test.tsx
-- [ ] T025 [P] [US2] useTodos 필터링 로직 테스트 추가 in tests/unit/useTodos.test.ts
+- [X] T024 [P] [US2] TodoFilters 컴포넌트 테스트 in tests/unit/components/TodoFilters.test.tsx
+- [X] T025 [P] [US2] useTodos 필터링 로직 테스트 추가 in tests/unit/useTodos.test.ts
 
 ### Implementation
 
-- [ ] T026 [US2] useTodos 훅에 필터링 로직 추가 (filteredTodos, setFilter)
-- [ ] T027 [US2] TodoFilters 컴포넌트 구현 in components/TodoFilters.tsx
-- [ ] T028 [US2] 메인 페이지에 TodoFilters 통합 in app/page.tsx
+- [X] T026 [US2] useTodos 훅에 필터링 로직 추가 (filteredTodos, setFilter)
+- [X] T027 [US2] TodoFilters 컴포넌트 구현 in components/TodoFilters.tsx
+- [X] T028 [US2] 메인 페이지에 TodoFilters 통합 in app/page.tsx
 
 ### E2E Tests
 
-- [ ] T029 [US2] E2E: 필터링 기능 전체 테스트 in tests/e2e/filtering.spec.ts
+- [X] T029 [US2] E2E: 필터링 기능 전체 테스트 in tests/e2e/filtering.spec.ts
 
 **Checkpoint**: ✅ US2 완료 - 필터링 기능 독립 동작 확인
 
