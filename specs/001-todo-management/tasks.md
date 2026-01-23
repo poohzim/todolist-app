@@ -18,12 +18,12 @@
 
 **목적**: 기본 프로젝트 구조 및 도구 설정
 
-- [ ] T001 TypeScript 타입 정의 생성 in lib/types.ts
-- [ ] T002 [P] 상수 정의 in lib/constants.ts
-- [ ] T003 [P] 유틸리티 함수 구현 (sanitizeInput, generateId for FR-002) in lib/utils.ts
-- [ ] T004 [P] 입력 검증 함수 구현 in lib/validation.ts
-- [ ] T005 Tailwind 다크모드 설정 in app/globals.css
-- [ ] T006 [P] ESLint/Prettier 설정 확인 및 조정
+- [X] T001 TypeScript 타입 정의 생성 in lib/types.ts
+- [X] T002 [P] 상수 정의 in lib/constants.ts
+- [X] T003 [P] 유틸리티 함수 구현 (sanitizeInput, generateId for FR-002) in lib/utils.ts
+- [X] T004 [P] 입력 검증 함수 구현 in lib/validation.ts
+- [X] T005 Tailwind 다크모드 설정 in app/globals.css
+- [X] T006 [P] ESLint/Prettier 설정 확인 및 조정
 
 ---
 
