@@ -38,6 +38,7 @@ export default function ThemeToggle() {
       <button
         className="p-2 rounded-md bg-gray-200 dark:bg-gray-700"
         aria-label="테마 전환"
+        title="테마 전환"
         disabled
       >
         <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">

@@ -104,15 +104,21 @@ test.describe('Dark Mode (US4)', () => {
     
     // If dark mode is active, check dark styles
     if (htmlClass?.includes('dark')) {
-      // Background should be dark
-      const body = page.locator('body')
-      const bgColor = await body.evaluate(el => 
+      // 메인 컨테이너 배경색이 다크모드 색상인지 확인
+      const mainContainer = page.locator('div.min-h-screen').first()
+      const bgColor = await mainContainer.evaluate(el => 
         window.getComputedStyle(el).backgroundColor
       )
       
-      // Dark background should have low RGB values
-      // This is a simple check - dark backgrounds typically have RGB < 50
-      expect(bgColor).toBeTruthy()
+      // 다크모드 배경색 검증:
+      // - rgb(10, 10, 10) 또는 rgba(10, 10, 10, 1): #0a0a0a (순수 CSS 변수)
+      // - rgb(17, 24, 39) 또는 rgba(17, 24, 39, 1): Tailwind gray-900 (#111827)
+      // - lab(8.xxx...): LAB 색공간 (어두운 색, L < 20)
+      const isRgbDark = bgColor === 'rgb(10, 10, 10)' || bgColor === 'rgba(10, 10, 10, 1)'
+      const isGray900 = bgColor === 'rgb(17, 24, 39)' || bgColor === 'rgba(17, 24, 39, 1)'
+      const isLabDark = bgColor.startsWith('lab(') && parseFloat(bgColor.match(/lab\(([0-9.]+)/)?.[1] || '100') < 20
+      
+      expect(isRgbDark || isGray900 || isLabDark).toBe(true)
     }
   })
 

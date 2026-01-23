@@ -139,6 +139,7 @@
 - [X] T038 [US4] ThemeToggle 컴포넌트 구현 in components/ThemeToggle.tsx
 - [X] T039 [US4] 다크모드 Tailwind 스타일 적용 (모든 컴포넌트)
 - [X] T040 [US4] 메인 페이지에 ThemeToggle 추가 in app/page.tsx
+- [X] [Bug] Fix: 다크모드 수동 전환 시 배경색 미적용 버그 수정
 
 ### E2E Tests
 
