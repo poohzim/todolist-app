@@ -1,5 +1,18 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## 프로젝트 개요
+
+TodoList App은 테스트 주도 개발, 접근성, 성능 최적화를 핵심 가치로 하는 Next.js 기반 웹 애플리케이션입니다.
+
+**개발 원칙:**
+- ✅ 테스트 우선 개발 (TDD)
+- ♿ 사용자 중심 접근성 (WCAG 2.1 AA)
+- ⚡ 성능 최적화 (Lighthouse 90+)
+- 📝 TypeScript Strict Mode
+- 🎯 점진적 기능 개발
+
+상세한 개발 원칙은 [Constitution](.specify/memory/constitution.md)을 참조하세요.
+
 ## Getting Started
 
 First, run the development server:
