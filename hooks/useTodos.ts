@@ -39,10 +39,17 @@ interface UseTodosReturn {
  * @returns {UseTodosReturn} Todo management functions and state
  */
 export function useTodos(): UseTodosReturn {
-  const [todos, setTodos] = useLocalStorage<Todo[]>(STORAGE_KEYS.TODOS, [])
+  const [todos, setTodos, storageError] = useLocalStorage<Todo[]>(STORAGE_KEYS.TODOS, [])
   const [currentFilter, setCurrentFilter] = useState<FilterType>('all')
   const [error, setError] = useState<string | null>(null)
   const [mounted, setMounted] = useState(false)
+
+  // Show storage error if present
+  useEffect(() => {
+    if (storageError) {
+      setError(storageError)
+    }
+  }, [storageError])
 
   // Prevent hydration mismatch - wait for client-side mount
   useEffect(() => {

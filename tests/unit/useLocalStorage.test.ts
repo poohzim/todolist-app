@@ -114,6 +114,7 @@ describe('useLocalStorage', () => {
 
     // State should still update even if localStorage fails
     expect(result.current[0]).toBe('new-value')
+    expect(result.current[2]).toContain('데이터 저장 중 오류가 발생했습니다')
     expect(consoleErrorSpy).toHaveBeenCalled()
 
     consoleErrorSpy.mockRestore()
@@ -122,7 +123,6 @@ describe('useLocalStorage', () => {
 
   it('should handle QuotaExceededError specifically', () => {
     const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
-    const consoleWarnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})
     const setItemSpy = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
       const error = new Error('QuotaExceededError')
       error.name = 'QuotaExceededError'
@@ -137,13 +137,11 @@ describe('useLocalStorage', () => {
       result.current[1]('large-value')
     })
 
+    // State should update and error should be set
     expect(result.current[0]).toBe('large-value')
-    expect(consoleWarnSpy).toHaveBeenCalledWith(
-      expect.stringContaining('quota exceeded')
-    )
+    expect(result.current[2]).toContain('저장 공간이 부족합니다')
 
     consoleErrorSpy.mockRestore()
-    consoleWarnSpy.mockRestore()
     setItemSpy.mockRestore()
   })
 
@@ -160,6 +158,8 @@ describe('useLocalStorage', () => {
     // Should fall back to initial value on parse error
     expect(result.current[0]).toBe('fallback')
     expect(consoleErrorSpy).toHaveBeenCalled()
+    // Third element is error state (should be null for read errors)
+    expect(result.current[2]).toBeNull()
 
     consoleErrorSpy.mockRestore()
   })
@@ -174,6 +174,7 @@ describe('useLocalStorage', () => {
     })
 
     expect(result.current[0]).toEqual(['item1', 'item2'])
+    expect(result.current[2]).toBeNull() // No error
     expect(JSON.parse(localStorage.getItem('items') || '[]')).toEqual(['item1', 'item2'])
   })
 
@@ -193,7 +194,8 @@ describe('useLocalStorage', () => {
     // Both should reflect the stored value after re-mount
     // Note: This test shows initial behavior - cross-tab sync would need storage events
     expect(localStorage.getItem('shared')).toBe(JSON.stringify('updated'))
-    // result2 is a separate hook instance
+    // result2 is a separate hook instance, error state should be null
     expect(result2.current[0]).toBeDefined()
+    expect(result2.current[2]).toBeNull()
   })
 })

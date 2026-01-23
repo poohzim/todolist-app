@@ -30,9 +30,7 @@ import { useState } from 'react'
 export function useLocalStorage<T>(
   key: string,
   initialValue: T
-): [T, (value: T | ((val: T) => T)) => void] {
-  // State to store our value
-  // Use lazy initialization to load from localStorage once
+): [T, (value: T | ((val: T) => T)) => void, string | null] {
   const [storedValue, setStoredValue] = useState<T>(() => {
     if (typeof window === 'undefined') {
       return initialValue
@@ -46,33 +44,31 @@ export function useLocalStorage<T>(
     }
   })
 
-  // Return a wrapped version of useState's setter function that
-  // persists the new value to localStorage.
+  const [storageError, setStorageError] = useState<string | null>(null)
+
   const setValue = (value: T | ((val: T) => T)) => {
     try {
-      // Allow value to be a function so we have same API as useState
       const valueToStore = value instanceof Function ? value(storedValue) : value
-      
-      // Save state
       setStoredValue(valueToStore)
       
-      // Save to localStorage
       if (typeof window !== 'undefined') {
         window.localStorage.setItem(key, JSON.stringify(valueToStore))
       }
+      
+      setStorageError(null)
     } catch (error) {
       console.error(`Error saving ${key} to localStorage:`, error)
       
-      // Update state even if localStorage fails (memory-only mode)
       const valueToStore = value instanceof Function ? value(storedValue) : value
       setStoredValue(valueToStore)
       
-      // Check if it's QuotaExceededError
       if (error instanceof Error && error.name === 'QuotaExceededError') {
-        console.warn('LocalStorage quota exceeded. Operating in memory-only mode.')
+        setStorageError('저장 공간이 부족합니다. 일부 데이터가 임시로만 저장됩니다.')
+      } else {
+        setStorageError('데이터 저장 중 오류가 발생했습니다.')
       }
     }
   }
 
-  return [storedValue, setValue]
+  return [storedValue, setValue, storageError]
 }
