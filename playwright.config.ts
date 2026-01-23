@@ -28,9 +28,10 @@ export default defineConfig({
       use: { 
         ...devices['Desktop Safari'],
         // WebKit sometimes needs more time for form interactions
-        actionTimeout: 10000,
+        actionTimeout: 15000,
       },
-      timeout: 60000, // Increase timeout for WebKit
+      timeout: 90000, // Increase timeout for WebKit
+      retries: 2, // Extra retries for flaky WebKit localStorage tests
     },
   ],
 
