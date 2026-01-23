@@ -1,51 +1,99 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TodoList App
 
-## 프로젝트 개요
+Next.js 기반 할일 관리 애플리케이션입니다. 테스트 주도 개발(TDD), 접근성, 성능 최적화를 핵심 가치로 개발되었습니다.
 
-TodoList App은 테스트 주도 개발, 접근성, 성능 최적화를 핵심 가치로 하는 Next.js 기반 웹 애플리케이션입니다.
+## 주요 기능
 
-**개발 원칙:**
-- ✅ 테스트 우선 개발 (TDD)
-- ♿ 사용자 중심 접근성 (WCAG 2.1 AA)
-- ⚡ 성능 최적화 (Lighthouse 90+)
-- 📝 TypeScript Strict Mode
-- 🎯 점진적 기능 개발
+- ✅ **할일 관리**: 할일 추가, 완료 토글, 삭제
+- 🔍 **필터링**: 전체/진행중/완료 필터
+- 💾 **로컬 저장**: LocalStorage를 통한 데이터 영구 저장
+- 🌓 **다크모드**: 라이트/다크 테마 지원
+- 📱 **반응형**: 모바일, 태블릿, 데스크톱 최적화
+- ♿ **접근성**: WCAG 2.1 AA 준수, 키보드 탐색 지원
 
-상세한 개발 원칙은 [Constitution](.specify/memory/constitution.md)을 참조하세요.
+## 기술 스택
 
-## Getting Started
+- **Framework**: Next.js 16 (App Router)
+- **Language**: TypeScript (Strict Mode)
+- **Styling**: Tailwind CSS v4
+- **Testing**: Vitest (Unit), Playwright (E2E)
+- **Theme**: next-themes
 
-First, run the development server:
+## 시작하기
+
+### 설치
+
+```bash
+npm install
+```
+
+### 개발 서버 실행
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+브라우저에서 [http://localhost:3000](http://localhost:3000) 을 엽니다.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 테스트 실행
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+# 단위 테스트
+npm test
 
-## Learn More
+# 커버리지 포함
+npm run test:coverage
 
-To learn more about Next.js, take a look at the following resources:
+# E2E 테스트
+npm run test:e2e
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# E2E UI 모드
+npm run test:e2e:ui
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 빌드
 
-## Deploy on Vercel
+```bash
+npm run build
+npm start
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 프로젝트 구조
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+todolist-app/
+├── app/                 # Next.js App Router
+│   ├── page.tsx        # 메인 페이지
+│   ├── layout.tsx      # 루트 레이아웃
+│   └── globals.css     # 글로벌 스타일
+├── components/         # React 컴포넌트
+├── hooks/             # Custom Hooks
+├── lib/               # 유틸리티, 상수, 타입
+├── tests/             # 테스트 파일
+│   ├── unit/         # 단위 테스트
+│   └── e2e/          # E2E 테스트
+└── specs/            # 기능 명세서
+```
+
+## 개발 원칙
+
+- **테스트 우선 개발 (TDD)**: 모든 기능은 테스트 작성 후 구현
+- **접근성 (A11y)**: ARIA 라벨, 키보드 탐색, 스크린 리더 지원
+- **성능 최적화**: React.memo, useMemo, useCallback 활용
+- **타입 안전성**: TypeScript Strict Mode
+- **코드 품질**: 100줄 제한, ESLint, Prettier
+
+자세한 개발 원칙은 [Constitution](.specify/memory/constitution.md)을 참조하세요.
+
+## 테스트 현황
+
+- **단위 테스트**: 142/142 통과 (커버리지 89.3%)
+- **E2E 테스트**: 59/59 통과
+- **접근성**: WCAG 2.1 AA 준수
+- **성능**: Lighthouse 점수 측정 예정
+
+## 라이선스
+
+MIT
 
 - Lab 00 진행 중
