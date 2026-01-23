@@ -8,6 +8,7 @@
 
 'use client'
 
+import { memo } from 'react'
 import { formatDate } from '@/lib/utils'
 import type { Todo } from '@/lib/types'
 
@@ -36,7 +37,7 @@ export interface TodoItemProps {
  * @param props - Component props
  * @returns List item element
  */
-export function TodoItem({ todo, onToggle, onDelete, className = '' }: TodoItemProps) {
+const TodoItemComponent = ({ todo, onToggle, onDelete, className = '' }: TodoItemProps) => {
   const handleToggle = () => {
     onToggle(todo.id)
   }
@@ -104,3 +105,5 @@ export function TodoItem({ todo, onToggle, onDelete, className = '' }: TodoItemP
     </li>
   )
 }
+
+export const TodoItem = memo(TodoItemComponent)

@@ -17,6 +17,7 @@
 
 'use client'
 
+import { memo } from 'react'
 import type { FilterType } from '@/lib/types'
 
 interface TodoFiltersProps {
@@ -35,11 +36,11 @@ interface TodoFiltersProps {
 /**
  * Filter buttons for displaying todos by status
  */
-export default function TodoFilters({
+const TodoFiltersComponent = ({
   currentFilter,
   onFilterChange,
   counts,
-}: TodoFiltersProps) {
+}: TodoFiltersProps) => {
   const filters: { value: FilterType; label: string }[] = [
     { value: 'all', label: '전체' },
     { value: 'active', label: '진행중' },
@@ -92,3 +93,5 @@ export default function TodoFilters({
     </div>
   )
 }
+
+export default memo(TodoFiltersComponent)

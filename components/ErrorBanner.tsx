@@ -7,6 +7,8 @@
 
 'use client'
 
+import { memo } from 'react'
+
 interface ErrorBannerProps {
   message: string
   onDismiss?: () => void
@@ -31,12 +33,12 @@ interface ErrorBannerProps {
  *   onDismiss={() => setError(null)}
  * />
  */
-export function ErrorBanner({
+const ErrorBannerComponent = ({
   message,
   onDismiss,
   type = 'error',
   className = '',
-}: ErrorBannerProps) {
+}: ErrorBannerProps) => {
   const typeStyles = {
     error: 'bg-red-100 dark:bg-red-900/20 border-red-400 dark:border-red-800 text-red-800 dark:text-red-200',
     warning: 'bg-yellow-100 dark:bg-yellow-900/20 border-yellow-400 dark:border-yellow-800 text-yellow-800 dark:text-yellow-200',
@@ -73,3 +75,5 @@ export function ErrorBanner({
     </div>
   )
 }
+
+export const ErrorBanner = memo(ErrorBannerComponent)
