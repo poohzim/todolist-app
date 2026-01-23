@@ -1,6 +1,8 @@
 /**
  * TodoForm Component
  * Feature: 001-todo-management (US1)
+ * 
+ * Form for creating new todos with title and optional description
  */
 
 'use client'
@@ -10,10 +12,21 @@ import { VALIDATION } from '@/lib/constants'
 import type { CreateTodoInput } from '@/lib/types'
 
 export interface TodoFormProps {
+  /** Callback fired when form is submitted with valid input */
   onSubmit: (input: CreateTodoInput) => void
+  /** Optional CSS class name */
   className?: string
 }
 
+/**
+ * TodoForm component for creating new todos
+ * 
+ * Features:
+ * - Title input (required, max 200 chars)
+ * - Description textarea (optional, max 1000 chars)
+ * - Client-side validation
+ * - Auto-clear on successful submit
+ */
 export function TodoForm({ onSubmit, className = '' }: TodoFormProps) {
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')

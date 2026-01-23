@@ -42,3 +42,5 @@ next-env.d.ts
 
 #labs folder
 /labs/
+# Lighthouse reports
+lighthouse-report.*
