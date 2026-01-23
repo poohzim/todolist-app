@@ -56,22 +56,22 @@ export default function Home() {
         </div>
 
         {/* Stats */}
-        <div className="mb-6 grid grid-cols-3 gap-4">
-          <div data-testid="stats-total" className="bg-white dark:bg-gray-800 rounded-lg shadow p-4 text-center">
-            <p className="text-sm text-gray-600 dark:text-gray-400">전체</p>
-            <p className="text-2xl font-bold text-gray-900 dark:text-gray-100">
+        <div className="mb-6 grid grid-cols-3 gap-2 sm:gap-4">
+          <div data-testid="stats-total" className="bg-white dark:bg-gray-800 rounded-lg shadow p-3 sm:p-4 text-center">
+            <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">전체</p>
+            <p className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-gray-100">
               {stats.total}
             </p>
           </div>
-          <div data-testid="stats-active" className="bg-white dark:bg-gray-800 rounded-lg shadow p-4 text-center">
-            <p className="text-sm text-gray-600 dark:text-gray-400">진행중</p>
-            <p className="text-2xl font-bold text-blue-600 dark:text-blue-400">
+          <div data-testid="stats-active" className="bg-white dark:bg-gray-800 rounded-lg shadow p-3 sm:p-4 text-center">
+            <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">진행중</p>
+            <p className="text-xl sm:text-2xl font-bold text-blue-600 dark:text-blue-400">
               {stats.active}
             </p>
           </div>
-          <div data-testid="stats-completed" className="bg-white dark:bg-gray-800 rounded-lg shadow p-4 text-center">
-            <p className="text-sm text-gray-600 dark:text-gray-400">완료</p>
-            <p className="text-2xl font-bold text-green-600 dark:text-green-400">
+          <div data-testid="stats-completed" className="bg-white dark:bg-gray-800 rounded-lg shadow p-3 sm:p-4 text-center">
+            <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">완료</p>
+            <p className="text-xl sm:text-2xl font-bold text-green-600 dark:text-green-400">
               {stats.completed}
             </p>
           </div>

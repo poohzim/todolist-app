@@ -109,15 +109,15 @@
 
 ### Implementation (테스트는 E2E로 충분)
 
-- [ ] T030 [US5] TodoForm 반응형 스타일링 (모바일: 세로, 데스크톱: 가로) in components/TodoForm.tsx
-- [ ] T031 [P] [US5] TodoItem 반응형 스타일링 (터치 타겟 44x44px) in components/TodoItem.tsx
-- [ ] T032 [P] [US5] TodoFilters 반응형 레이아웃 in components/TodoFilters.tsx
-- [ ] T033 [US5] 메인 페이지 컨테이너 반응형 최대 너비 설정 in app/page.tsx
-- [ ] T034 [US5] 모바일 viewport 메타 태그 확인 in app/layout.tsx
+- [X] T030 [US5] TodoForm 반응형 스타일링 (모바일: 세로, 데스크톱: 가로) in components/TodoForm.tsx
+- [X] T031 [P] [US5] TodoItem 반응형 스타일링 (터치 타겟 44x44px) in components/TodoItem.tsx
+- [X] T032 [P] [US5] TodoFilters 반응형 레이아웃 in components/TodoFilters.tsx
+- [X] T033 [US5] 메인 페이지 컨테이너 반응형 최대 너비 설정 in app/page.tsx
+- [X] T034 [US5] 모바일 viewport 메타 태그 확인 in app/layout.tsx
 
 ### E2E Tests
 
-- [ ] T035 [US5] E2E: 반응형 디자인 (다중 viewport) in tests/e2e/responsive.spec.ts
+- [X] T035 [US5] E2E: 반응형 디자인 (다중 viewport) in tests/e2e/responsive.spec.ts
 
 **Checkpoint**: ✅ US5 완료 - 반응형 디자인 모든 화면 크기에서 동작 확인
 

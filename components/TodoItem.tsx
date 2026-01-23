@@ -50,14 +50,14 @@ export function TodoItem({ todo, onToggle, onDelete, className = '' }: TodoItemP
       className={`p-4 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-sm hover:shadow-md transition-shadow ${className}`}
     >
       <div className="flex items-start gap-3">
-        {/* Checkbox */}
+        {/* Checkbox - 44x44px touch target */}
         <input
           type="checkbox"
           checked={todo.completed}
           onChange={handleToggle}
           aria-checked={todo.completed}
           aria-label={`${todo.title} 완료 여부`}
-          className="mt-1 w-5 h-5 rounded border-gray-300 dark:border-gray-600 text-blue-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:ring-offset-0 cursor-pointer"
+          className="mt-1 w-6 h-6 min-w-[44px] min-h-[44px] sm:w-5 sm:h-5 sm:min-w-0 sm:min-h-0 rounded border-gray-300 dark:border-gray-600 text-blue-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:ring-offset-0 cursor-pointer"
         />
 
         {/* Content */}
@@ -92,11 +92,11 @@ export function TodoItem({ todo, onToggle, onDelete, className = '' }: TodoItemP
           </p>
         </div>
 
-        {/* Delete Button */}
+        {/* Delete Button - 44x44px touch target */}
         <button
           onClick={handleDelete}
           aria-label={`${todo.title} 삭제`}
-          className="shrink-0 px-3 py-1 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 dark:focus:ring-red-400"
+          className="shrink-0 px-3 py-2 min-w-[44px] min-h-[44px] flex items-center justify-center text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 dark:focus:ring-red-400"
         >
           삭제
         </button>

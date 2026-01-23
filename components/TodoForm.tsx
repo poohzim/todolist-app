@@ -76,60 +76,63 @@ export function TodoForm({ onSubmit, className = '' }: TodoFormProps) {
 
   return (
     <form onSubmit={handleSubmit} className={`space-y-4 ${className}`}>
-      {/* Title Input */}
-      <div>
-        <label
-          htmlFor="todo-title"
-          className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
-        >
-          제목 <span className="text-red-500">*</span>
-        </label>
-        <input
-          id="todo-title"
-          type="text"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          maxLength={VALIDATION.TITLE_MAX_LENGTH}
-          aria-required="true"
-          aria-invalid={error ? 'true' : 'false'}
-          aria-describedby={error ? 'todo-title-error' : undefined}
-          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-transparent bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100"
-          placeholder="할일을 입력하세요"
-        />
-        {error && (
-          <p
-            id="todo-title-error"
-            className="mt-1 text-sm text-red-600 dark:text-red-400"
-            role="alert"
+      {/* Title and Description Row (responsive) */}
+      <div className="flex flex-col md:flex-row md:gap-4">
+        {/* Title Input */}
+        <div className="flex-1">
+          <label
+            htmlFor="todo-title"
+            className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
           >
-            {error}
-          </p>
-        )}
-      </div>
+            제목 <span className="text-red-500">*</span>
+          </label>
+          <input
+            id="todo-title"
+            type="text"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            maxLength={VALIDATION.TITLE_MAX_LENGTH}
+            aria-required="true"
+            aria-invalid={error ? 'true' : 'false'}
+            aria-describedby={error ? 'todo-title-error' : undefined}
+            className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-transparent bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 min-h-[44px] text-base"
+            placeholder="할일을 입력하세요"
+          />
+          {error && (
+            <p
+              id="todo-title-error"
+              className="mt-1 text-sm text-red-600 dark:text-red-400"
+              role="alert"
+            >
+              {error}
+            </p>
+          )}
+        </div>
 
-      {/* Description Textarea */}
-      <div>
-        <label
-          htmlFor="todo-description"
-          className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
-        >
-          설명 (선택)
-        </label>
-        <textarea
-          id="todo-description"
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-          maxLength={VALIDATION.DESCRIPTION_MAX_LENGTH}
-          rows={3}
-          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-transparent bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 resize-none"
-          placeholder="상세 설명을 입력하세요 (선택사항)"
-        />
+        {/* Description Textarea */}
+        <div className="flex-1 mt-4 md:mt-0">
+          <label
+            htmlFor="todo-description"
+            className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
+          >
+            설명 (선택)
+          </label>
+          <textarea
+            id="todo-description"
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            maxLength={VALIDATION.DESCRIPTION_MAX_LENGTH}
+            rows={3}
+            className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-transparent bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 resize-none min-h-[88px] text-base"
+            placeholder="상세 설명을 입력하세요 (선택사항)"
+          />
+        </div>
       </div>
 
       {/* Submit Button */}
       <button
         type="submit"
-        className="w-full px-4 py-2 bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white font-medium rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900 transition-colors"
+        className="w-full md:w-auto md:px-8 px-4 py-2 bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white font-medium rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900 transition-colors min-h-[44px] text-base"
       >
         할일 추가
       </button>
