@@ -15,7 +15,8 @@
         "npx vitest": true,
         "npx playwright": true,
         "Test-Path": true,
-        "Out-File": true
+        "Out-File": true,
+        "Add-Content": true
     }
 }
 
