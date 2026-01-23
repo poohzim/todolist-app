@@ -95,7 +95,7 @@ export function TodoForm({ onSubmit, className = '' }: TodoFormProps) {
             aria-required="true"
             aria-invalid={error ? 'true' : 'false'}
             aria-describedby={error ? 'todo-title-error' : undefined}
-            className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-transparent bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 min-h-[44px] text-base"
+            className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-transparent bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 min-h-11 text-base"
             placeholder="할일을 입력하세요"
           />
           {error && (
@@ -123,7 +123,7 @@ export function TodoForm({ onSubmit, className = '' }: TodoFormProps) {
             onChange={(e) => setDescription(e.target.value)}
             maxLength={VALIDATION.DESCRIPTION_MAX_LENGTH}
             rows={3}
-            className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-transparent bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 resize-none min-h-[88px] text-base"
+            className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-transparent bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 resize-none min-h-22 text-base"
             placeholder="상세 설명을 입력하세요 (선택사항)"
           />
         </div>
@@ -132,7 +132,7 @@ export function TodoForm({ onSubmit, className = '' }: TodoFormProps) {
       {/* Submit Button */}
       <button
         type="submit"
-        className="w-full md:w-auto md:px-8 px-4 py-2 bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white font-medium rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900 transition-colors min-h-[44px] text-base"
+        className="w-full md:w-auto md:px-8 px-4 py-2 bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white font-medium rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900 transition-colors min-h-11 text-base"
       >
         할일 추가
       </button>

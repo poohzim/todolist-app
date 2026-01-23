@@ -131,18 +131,18 @@
 
 ### Tests (TDD - 먼저 작성, 실패 확인)
 
-- [ ] T036 [P] [US4] ThemeToggle 컴포넌트 테스트 in tests/unit/components/ThemeToggle.test.tsx
+- [X] T036 [P] [US4] ThemeToggle 컴포넌트 테스트 in tests/unit/components/ThemeToggle.test.tsx
 
 ### Implementation
 
-- [ ] T037 [US4] next-themes 설치 및 ThemeProvider 설정 확인 (T009에서 이미 설정)
-- [ ] T038 [US4] ThemeToggle 컴포넌트 구현 in components/ThemeToggle.tsx
-- [ ] T039 [US4] 다크모드 Tailwind 스타일 적용 (모든 컴포넌트)
-- [ ] T040 [US4] 메인 페이지에 ThemeToggle 추가 in app/page.tsx
+- [X] T037 [US4] next-themes 설치 및 ThemeProvider 설정 확인 (T009에서 이미 설정)
+- [X] T038 [US4] ThemeToggle 컴포넌트 구현 in components/ThemeToggle.tsx
+- [X] T039 [US4] 다크모드 Tailwind 스타일 적용 (모든 컴포넌트)
+- [X] T040 [US4] 메인 페이지에 ThemeToggle 추가 in app/page.tsx
 
 ### E2E Tests
 
-- [ ] T041 [US4] E2E: 다크모드 토글 및 지속성 테스트 in tests/e2e/dark-mode.spec.ts
+- [X] T041 [US4] E2E: 다크모드 토글 및 지속성 테스트 in tests/e2e/dark-mode.spec.ts
 
 **Checkpoint**: ✅ US4 완료 - 다크모드 독립 동작 확인
 

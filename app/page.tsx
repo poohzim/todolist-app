@@ -1,7 +1,7 @@
 /**
  * Home Page - Todo Management Application
  * Feature: 001-todo-management
- * User Story: US1 (기본 할일 관리) + US2 (필터링) + US3 (로컬 저장)
+ * User Story: US1 (기본 할일 관리) + US2 (필터링) + US3 (로컬 저장) + US4 (다크모드)
  */
 
 'use client'
@@ -11,6 +11,7 @@ import { TodoForm } from '@/components/TodoForm'
 import { TodoList } from '@/components/TodoList'
 import { ErrorBanner } from '@/components/ErrorBanner'
 import TodoFilters from '@/components/TodoFilters'
+import ThemeToggle from '@/components/ThemeToggle'
 
 export default function Home() {
   const {
@@ -27,8 +28,11 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8 px-4 sm:px-6 lg:px-8">
       <div className="max-w-3xl mx-auto">
-        {/* Header */}
-        <header className="mb-8">
+        {/* Header with Theme Toggle */}
+        <header className="mb-8 relative">
+          <div className="absolute right-0 top-0">
+            <ThemeToggle />
+          </div>
           <h1 className="text-4xl font-bold text-gray-900 dark:text-gray-100 text-center">
             TodoList App
           </h1>

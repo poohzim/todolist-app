@@ -17,7 +17,8 @@
         "Test-Path": true,
         "Out-File": true,
         "Add-Content": true,
-        "npm install": true
+        "npm install": true,
+        "npx eslint": true
     }
 }
 

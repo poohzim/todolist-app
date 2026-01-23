@@ -68,7 +68,7 @@ export default function TodoFilters({
             key={value}
             onClick={() => handleFilterClick(value)}
             className={`
-              px-4 py-2 min-h-[44px] rounded-lg font-medium transition-all text-base
+              px-4 py-2 min-h-11 rounded-lg font-medium transition-all text-base
               ${
                 isActive
                   ? 'bg-blue-600 text-white shadow-md dark:bg-blue-500'
