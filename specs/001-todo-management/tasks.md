@@ -33,11 +33,11 @@
 
 **⚠️ 중요**: 이 Phase 완료 전까지 User Story 작업 시작 불가
 
-- [ ] T007 useLocalStorage 훅 구현 in hooks/useLocalStorage.ts
-- [ ] T008 useLocalStorage 훅 단위 테스트 in tests/unit/useLocalStorage.test.ts
-- [ ] T009 ThemeProvider 설정 in app/layout.tsx
-- [ ] T010 [P] ErrorBanner 컴포넌트 구현 in components/ErrorBanner.tsx
-- [ ] T011 [P] ErrorBanner 컴포넌트 테스트 in tests/unit/components/ErrorBanner.test.tsx
+- [X] T007 useLocalStorage 훅 구현 in hooks/useLocalStorage.ts
+- [X] T008 useLocalStorage 훅 단위 테스트 in tests/unit/useLocalStorage.test.ts
+- [X] T009 ThemeProvider 설정 in app/layout.tsx
+- [X] T010 [P] ErrorBanner 컴포넌트 구현 in components/ErrorBanner.tsx
+- [X] T011 [P] ErrorBanner 컴포넌트 테스트 in tests/unit/components/ErrorBanner.test.tsx
 
 **Checkpoint**: ✅ 기초 인프라 완료 - User Story 구현 시작 가능
 

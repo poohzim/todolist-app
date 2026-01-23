@@ -16,7 +16,8 @@
         "npx playwright": true,
         "Test-Path": true,
         "Out-File": true,
-        "Add-Content": true
+        "Add-Content": true,
+        "npm install": true
     }
 }
 
