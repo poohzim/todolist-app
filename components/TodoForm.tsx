@@ -1,9 +1,6 @@
 /**
  * TodoForm Component
- * Feature: 001-todo-management
- * User Story: US1 (기본 할일 관리)
- * 
- * Form for creating new todos with title and optional description
+ * Feature: 001-todo-management (US1)
  */
 
 'use client'
@@ -13,25 +10,10 @@ import { VALIDATION } from '@/lib/constants'
 import type { CreateTodoInput } from '@/lib/types'
 
 export interface TodoFormProps {
-  /** Callback fired when form is submitted with valid data */
   onSubmit: (input: CreateTodoInput) => void
-  /** Optional CSS class name */
   className?: string
 }
 
-/**
- * TodoForm component for creating new todos
- * 
- * Features:
- * - Title input (required, 1-100 chars)
- * - Description textarea (optional, max 500 chars)
- * - Client-side validation with error messages
- * - Auto-clear after successful submission
- * - Accessible form controls with proper labels
- * 
- * @param props - Component props
- * @returns Form element
- */
 export function TodoForm({ onSubmit, className = '' }: TodoFormProps) {
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
@@ -40,7 +22,6 @@ export function TodoForm({ onSubmit, className = '' }: TodoFormProps) {
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     
-    // Validate title
     const trimmedTitle = title.trim()
     if (trimmedTitle.length === 0) {
       setError('제목을 입력해주세요')
@@ -68,17 +49,13 @@ export function TodoForm({ onSubmit, className = '' }: TodoFormProps) {
     }
     
     onSubmit(input)
-    
-    // Clear form
     setTitle('')
     setDescription('')
   }
 
   return (
     <form onSubmit={handleSubmit} className={`space-y-4 ${className}`}>
-      {/* Title and Description Row (responsive) */}
       <div className="flex flex-col md:flex-row md:gap-4">
-        {/* Title Input */}
         <div className="flex-1">
           <label
             htmlFor="todo-title"
@@ -109,7 +86,6 @@ export function TodoForm({ onSubmit, className = '' }: TodoFormProps) {
           )}
         </div>
 
-        {/* Description Textarea */}
         <div className="flex-1 mt-4 md:mt-0">
           <label
             htmlFor="todo-description"
@@ -129,7 +105,6 @@ export function TodoForm({ onSubmit, className = '' }: TodoFormProps) {
         </div>
       </div>
 
-      {/* Submit Button */}
       <button
         type="submit"
         className="w-full md:w-auto md:px-8 px-4 py-2 bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white font-medium rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900 transition-colors min-h-11 text-base"

@@ -1,28 +1,6 @@
 /**
  * Custom hook for managing todos with localStorage persistence
- * Feature: 001-todo-management
- * User Story: US1 (기본 할일 관리) + US3 (로컬 저장)
- * 
- * @example
- * ```tsx
- * const { todos, addTodo, toggleTodo, deleteTodo, filteredTodos, stats } = useTodos()
- * 
- * // Add a new todo
- * addTodo({ title: '새 할일', description: '설명' })
- * 
- * // Toggle completion status
- * toggleTodo(todoId)
- * 
- * // Delete a todo
- * deleteTodo(todoId)
- * 
- * // Filter todos
- * setFilter('active')
- * console.log(filteredTodos) // Only active todos
- * 
- * // Get statistics
- * console.log(stats) // { total: 10, active: 7, completed: 3 }
- * ```
+ * Feature: 001-todo-management (US1, US2, US3)
  */
 
 import { useCallback, useMemo, useState, useEffect } from 'react'
@@ -33,21 +11,11 @@ import { STORAGE_KEYS } from '@/lib/constants'
 import type { Todo, CreateTodoInput, FilterType } from '@/lib/types'
 
 interface UseTodosReturn {
-  /** All todos sorted by createdAt (newest first) */
   todos: Todo[]
-  /** Filtered todos based on current filter */
   filteredTodos: Todo[]
-  /** Current filter type */
   currentFilter: FilterType
-  /** Statistics about todos */
-  stats: {
-    total: number
-    active: number
-    completed: number
-  }
-  /** Error message if any */
+  stats: { total: number; active: number; completed: number }
   error: string | null
-  /** Add a new todo (FR-001, FR-002) */
   addTodo: (input: CreateTodoInput) => void
   /** Toggle todo completion status (FR-003) */
   toggleTodo: (id: string) => void
@@ -85,31 +53,23 @@ export function useTodos(): UseTodosReturn {
   // Use empty array during SSR to prevent hydration mismatch
   const displayTodos = useMemo(() => (mounted ? todos : []), [mounted, todos])
 
-  /**
-   * Add a new todo (FR-001, FR-002)
-   * Validates input, sanitizes content, generates unique ID
-   */
   const addTodo = useCallback(
     (input: CreateTodoInput) => {
-      // Validate input (FR-014)
       const validation = validateCreateTodo(input)
       if (!validation.isValid) {
-        setError(validation.errors[0]) // Use first error message
+        setError(validation.errors[0])
         return
       }
 
-      // Clear previous error
       setError(null)
 
-      // Sanitize input (XSS protection)
       const sanitizedTitle = sanitizeInput(input.title.trim())
       const sanitizedDescription = input.description?.trim()
         ? sanitizeInput(input.description.trim())
         : undefined
 
-      // Create new todo
       const newTodo: Todo = {
-        id: generateId(), // FR-002
+        id: generateId(),
         title: sanitizedTitle,
         description: sanitizedDescription,
         completed: false,
@@ -122,9 +82,6 @@ export function useTodos(): UseTodosReturn {
     [setTodos]
   )
 
-  /**
-   * Toggle todo completion status (FR-003)
-   */
   const toggleTodo = useCallback(
     (id: string) => {
       setTodos((prevTodos) =>
@@ -136,9 +93,6 @@ export function useTodos(): UseTodosReturn {
     [setTodos]
   )
 
-  /**
-   * Delete a todo (FR-004)
-   */
   const deleteTodo = useCallback(
     (id: string) => {
       setTodos((prevTodos) => prevTodos.filter((todo) => todo.id !== id))
@@ -146,16 +100,10 @@ export function useTodos(): UseTodosReturn {
     [setTodos]
   )
 
-  /**
-   * Set filter type (FR-005)
-   */
   const setFilter = useCallback((filter: FilterType) => {
     setCurrentFilter(filter)
   }, [])
 
-  /**
-   * Filter todos based on current filter (FR-005)
-   */
   const filteredTodos = useMemo(() => {
     switch (currentFilter) {
       case 'active':
