@@ -25,7 +25,7 @@
  * ```
  */
 
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useMemo, useState, useEffect } from 'react'
 import { useLocalStorage } from './useLocalStorage'
 import { validateCreateTodo } from '@/lib/validation'
 import { generateId, sanitizeInput, sortTodosByCreatedAt } from '@/lib/utils'
@@ -74,6 +74,16 @@ export function useTodos(): UseTodosReturn {
   const [todos, setTodos] = useLocalStorage<Todo[]>(STORAGE_KEYS.TODOS, [])
   const [currentFilter, setCurrentFilter] = useState<FilterType>('all')
   const [error, setError] = useState<string | null>(null)
+  const [mounted, setMounted] = useState(false)
+
+  // Prevent hydration mismatch - wait for client-side mount
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMounted(true)
+  }, [])
+
+  // Use empty array during SSR to prevent hydration mismatch
+  const displayTodos = useMemo(() => (mounted ? todos : []), [mounted, todos])
 
   /**
    * Add a new todo (FR-001, FR-002)
@@ -149,28 +159,28 @@ export function useTodos(): UseTodosReturn {
   const filteredTodos = useMemo(() => {
     switch (currentFilter) {
       case 'active':
-        return todos.filter((todo) => !todo.completed)
+        return displayTodos.filter((todo) => !todo.completed)
       case 'completed':
-        return todos.filter((todo) => todo.completed)
+        return displayTodos.filter((todo) => todo.completed)
       case 'all':
       default:
-        return todos
+        return displayTodos
     }
-  }, [todos, currentFilter])
+  }, [displayTodos, currentFilter])
 
   /**
    * Calculate statistics (FR-007)
    */
   const stats = useMemo(() => {
-    const total = todos.length
-    const completed = todos.filter((todo) => todo.completed).length
+    const total = displayTodos.length
+    const completed = displayTodos.filter((todo) => todo.completed).length
     const active = total - completed
 
     return { total, active, completed }
-  }, [todos])
+  }, [displayTodos])
 
   return {
-    todos,
+    todos: displayTodos,
     filteredTodos,
     currentFilter,
     stats,
