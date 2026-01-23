@@ -61,9 +61,9 @@
 ### Implementation
 
 - [X] T016 [US1] useTodos 훅 구현 (CRUD + localStorage 연동) in hooks/useTodos.ts
-- [ ] T017 [P] [US1] TodoForm 컴포넌트 구현 in components/TodoForm.tsx
-- [ ] T018 [P] [US1] TodoItem 컴포넌트 구현 in components/TodoItem.tsx
-- [ ] T019 [US1] TodoList 컴포넌트 구현 in components/TodoList.tsx
+- [X] T017 [P] [US1] TodoForm 컴포넌트 구현 in components/TodoForm.tsx
+- [X] T018 [P] [US1] TodoItem 컴포넌트 구현 in components/TodoItem.tsx
+- [X] T019 [US1] TodoList 컴포넌트 구현 in components/TodoList.tsx
 - [ ] T020 [US1] 메인 페이지에 통합 (TodoForm + TodoList) in app/page.tsx
 - [ ] T021 [US1] 입력 검증 및 에러 처리 추가
 

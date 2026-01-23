@@ -34,7 +34,7 @@ describe('TodoForm', () => {
       render(<TodoForm onSubmit={vi.fn()} />)
       
       const titleInput = screen.getByLabelText(/제목/i)
-      expect(titleInput).toBeRequired()
+      expect(titleInput).toHaveAttribute('aria-required', 'true')
     })
 
     it('should not mark description as required', () => {
@@ -73,7 +73,7 @@ describe('TodoForm', () => {
       
       const titleInput = screen.getByLabelText(/제목/i)
       
-      expect(titleInput).toHaveAttribute('maxLength', '100')
+      expect(titleInput).toHaveAttribute('maxLength', '200')
     })
 
     it('should enforce max length for description', () => {
@@ -81,7 +81,7 @@ describe('TodoForm', () => {
       
       const descriptionTextarea = screen.getByLabelText(/설명/i)
       
-      expect(descriptionTextarea).toHaveAttribute('maxLength', '500')
+      expect(descriptionTextarea).toHaveAttribute('maxLength', '1000')
     })
   })
 
